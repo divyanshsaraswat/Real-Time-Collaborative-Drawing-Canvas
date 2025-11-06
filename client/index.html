@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collaborative Canvas</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://cdn.socket.io" />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" defer></script>
+  <script src="websocket.js" defer></script>
+  <script src="canvas.js" defer></script>
+  <script src="main.js" defer></script>
+  <style>
+    /* Quick fallback if CSS fails to load */
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+  </style>
+  </head>
+<body>
+  <div class="app">
+    <header class="toolbar">
+      <div class="left">
+        <div class="tool-buttons">
+          <button class="tool-btn active" data-tool="brush" id="toolBrush" title="Brush">
+            <i data-lucide="paintbrush"></i>
+          </button>
+          <button class="tool-btn" data-tool="eraser" id="toolEraser" title="Eraser">
+            <i data-lucide="eraser"></i>
+          </button>
+          <button class="tool-btn" data-tool="hand" id="toolHand" title="Hand (Pan)">
+            <i data-lucide="hand"></i>
+          </button>
+        </div>
+        <input type="hidden" id="tool" value="brush" />
+        <label>Color:
+          <input type="color" id="color" value="#000000" />
+        </label>
+        <label>Width:
+          <input type="range" id="width" min="1" max="64" value="4" />
+          <span id="widthValue">4</span>
+        </label>
+        <button id="undo" title="Ctrl+Z">Undo</button>
+        <button id="redo" title="Ctrl+Y">Redo</button>
+        <button id="zoomOut" title="Zoom Out">−</button>
+        <button id="zoomIn" title="Zoom In">+</button>
+        <button id="zoomReset" title="Reset Zoom">Reset</button>
+        <span id="zoomLevel">100%</span>
+      </div>
+      <div class="right">
+        <span id="room">Room: lobby</span>
+        <span id="latency">Latency: - ms</span>
+      </div>
+    </header>
+    <main class="board">
+      <div class="sidebar">
+        <h3>Online</h3>
+        <ul id="users"></ul>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="canvas" width="1200" height="800"></canvas>
+        <canvas id="cursorCanvas" width="1200" height="800"></canvas>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
+
+
